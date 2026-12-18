@@ -1,12 +1,19 @@
-"""Module 2b — Connecteur vidéo modulaire (1080x1920, voix off, musique, sous-titres dynamiques).
+"""Module 2b — Connecteur vidéo modulaire : Short 1080x1920 prêt à publier.
 
-Fournisseurs (VIDEO_PROVIDER) :
-- mock    : écrit le plan de montage (timeline des plans, sous-titres SRT) sans rendre de vidéo. Défaut.
-- ffmpeg  : rendu local réel ; fonds animés par scène + hook + sous-titres incrustés + voix (ElevenLabs
-            si TTS_PROVIDER=elevenlabs, sinon piste silencieuse) + musique optionnelle mixée à -20 dB.
-- kling | everygen | skydive : génère les clips via une API vidéo (VIDEO_API_URL / VIDEO_API_KEY),
-            puis assemble avec FFmpeg. Le format exact de la requête dépend du fournisseur : à adapter
-            dans `ApiVideoProvider._request_clip` une fois le compte ouvert.
+Rendu (VIDEO_PROVIDER) :
+- mock    : plan de montage + sous-titres seulement, aucune vidéo (tests, simulation). Défaut.
+- ffmpeg  : rendu local complet :
+            * une image par scène (IMAGE_PROVIDER : local gratuit, ou replicate = IA),
+            * effet Ken Burns (zoom avant / arrière, panoramiques), coupes calées sur les mots,
+            * hook écran 0-2 s, sous-titres dynamiques (mot prononcé surligné en jaune),
+            * voix ElevenLabs (TTS_PROVIDER=elevenlabs) ou piste muette, musique optionnelle,
+            * son normalisé à -14 LUFS (niveau de référence YouTube).
+- kling | everygen | skydive : un clip IA par scène via VIDEO_API_URL, puis même assemblage FFmpeg.
+            Le contrat exact de chaque API est à adapter dans `ApiVideoProvider._request_clip`.
+
+Les appels payants (images, voix, clips) ne dépendent pas de DRY_RUN (qui ne bloque que YouTube) :
+ils n'ont lieu que si la clé correspondante est présente ET si le plafond MAX_MONTHLY_COST_EUR le permet.
+Les médias déjà produits sont réutilisés : relancer un rendu ne refacture rien.
 """
 from __future__ import annotations
 
@@ -17,15 +24,48 @@ import urllib.request
 from pathlib import Path
 
 from config import Settings
-from pipeline import budget
+from pipeline import budget, media
 from pipeline.state import write_json
 
 WIDTH, HEIGHT, FPS = 1080, 1920, 30
-WORDS_PER_SECOND = 2.7  # débit voix off français dynamique
-PALETTE = ["0x0f172a", "0x1e1b4b", "0x082f49", "0x14532d", "0x4a044e", "0x431407"]
+YELLOW = "&H0000E5FF"   # format ASS &HAABBGGRR
+MOVES = ["zoom_avant", "panoramique_droite", "zoom_arriere", "panoramique_haut"]
 
 
-def _fmt_ts(sec: float) -> str:
+# ====================================================================== timeline
+
+def _cut_points(duration: float, seconds_per_cut: float, words: list[dict]) -> list[float]:
+    """Frontières de plans toutes les ~N s, aimantées sur le début du mot le plus proche."""
+    starts = [w["debut"] for w in words]
+    points, t = [0.0], seconds_per_cut
+    while t < duration - seconds_per_cut * 0.5:
+        snapped = min(starts, key=lambda x: abs(x - t)) if starts else t
+        if snapped - points[-1] >= seconds_per_cut * 0.5:
+            points.append(round(snapped, 3))
+        t = max(t + seconds_per_cut, points[-1] + seconds_per_cut * 0.5)
+    return points + [round(duration, 3)]
+
+
+def build_timeline(post: dict, seconds_per_cut: float, voice: media.Voice) -> dict:
+    words = voice.words
+    duration = round(voice.duration, 3)
+    pts = _cut_points(duration, seconds_per_cut, words)
+    n_scenes = len(post["scenes_visuelles"])
+    cuts = [{
+        "debut": pts[i], "fin": pts[i + 1],
+        "scene": i % n_scenes,
+        "prompt": post["scenes_visuelles"][i % n_scenes],
+        "mouvement": "punch" if i == 0 else MOVES[i % len(MOVES)],
+    } for i in range(len(pts) - 1)]
+    groups = [words[i:i + 3] for i in range(0, len(words), 3)]
+    subs = [{"debut": g[0]["debut"], "fin": g[-1]["fin"], "texte": " ".join(w["mot"] for w in g), "mots": g}
+            for g in groups]
+    return {"duree_s": duration, "secondes_par_plan": round(duration / max(len(cuts), 1), 2), "plans": cuts,
+            "hook": {"debut": 0, "fin": 2.0, "texte": post["texte_ecran_hook"]}, "sous_titres": subs,
+            "voix": voice.source}
+
+
+def _srt_ts(sec: float) -> str:
     ms = int(round(sec * 1000))
     h, ms = divmod(ms, 3_600_000)
     m, ms = divmod(ms, 60_000)
@@ -33,35 +73,78 @@ def _fmt_ts(sec: float) -> str:
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 
 
-def build_timeline(post: dict, seconds_per_cut: float, duration: float | None = None) -> dict:
-    """Plan de montage : durée, découpage en plans (cuts) et sous-titres de 3 mots."""
-    words = post["voix_off"].split()
-    duration = duration or round(len(words) / WORDS_PER_SECOND, 2)
-    n_cuts = max(len(post["scenes_visuelles"]), round(duration / seconds_per_cut))
-    cut_len = duration / n_cuts
-    cuts = [{
-        "debut": round(i * cut_len, 2), "fin": round((i + 1) * cut_len, 2),
-        "scene": i % len(post["scenes_visuelles"]),
-        "prompt": post["scenes_visuelles"][i % len(post["scenes_visuelles"])],
-        "mouvement": ["zoom_avant", "panoramique", "zoom_arriere"][i % 3],
-    } for i in range(n_cuts)]
-    chunks = [" ".join(words[i:i + 3]) for i in range(0, len(words), 3)]
-    per_word = duration / max(len(words), 1)
-    subs, t = [], 0.0
-    for c in chunks:
-        d = len(c.split()) * per_word
-        subs.append({"debut": round(t, 2), "fin": round(t + d, 2), "texte": c})
-        t += d
-    return {"duree_s": duration, "secondes_par_plan": round(cut_len, 2), "plans": cuts,
-            "hook": {"debut": 0, "fin": 2.0, "texte": post["texte_ecran_hook"]}, "sous_titres": subs}
+def _ass_ts(sec: float) -> str:
+    cs = int(round(sec * 100))
+    h, cs = divmod(cs, 360_000)
+    m, cs = divmod(cs, 6_000)
+    s, cs = divmod(cs, 100)
+    return f"{h}:{m:02d}:{s:02d}.{cs:02d}"
+
+
+def _ass_escape(text: str) -> str:
+    return text.replace("\\", "").replace("{", "(").replace("}", ")")
+
+
+def wrap(text: str, width: int = 16) -> list[str]:
+    lines, cur = [], ""
+    for w in text.split():
+        if cur and len(cur) + 1 + len(w) > width:
+            lines.append(cur)
+            cur = w
+        else:
+            cur = f"{cur} {w}".strip()
+    return lines + ([cur] if cur else [])
 
 
 def write_srt(timeline: dict, path: Path) -> None:
     lines = []
     for i, sub in enumerate(timeline["sous_titres"], 1):
-        lines += [str(i), f"{_fmt_ts(sub['debut'])} --> {_fmt_ts(sub['fin'])}", sub["texte"].upper(), ""]
+        lines += [str(i), f"{_srt_ts(sub['debut'])} --> {_srt_ts(sub['fin'])}", sub["texte"].upper(), ""]
     path.write_text("\n".join(lines), encoding="utf-8")
 
+
+def write_ass(timeline: dict, path: Path, font: str) -> None:
+    """Sous-titres « karaoké » : groupe de 3 mots, le mot prononcé est jaune et légèrement grossi."""
+    head = f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: {WIDTH}
+PlayResY: {HEIGHT}
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,{font},88,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,7,3,2,70,70,560,1
+Style: Hook,{font},108,{YELLOW},{YELLOW},&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,8,4,8,60,60,300,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    ev = []
+    hook = "\\N".join(_ass_escape(x) for x in wrap(timeline["hook"]["texte"].upper()))
+    ev.append(f"Dialogue: 1,{_ass_ts(0)},{_ass_ts(timeline['hook']['fin'])},Hook,,0,0,0,,"
+              f"{{\\fscx70\\fscy70\\t(0,120,\\fscx100\\fscy100)\\fad(0,150)}}{hook}")
+    subs = timeline["sous_titres"]
+    for gi, g in enumerate(subs):
+        words = g["mots"]
+        group_end = subs[gi + 1]["debut"] if gi + 1 < len(subs) else timeline["duree_s"]
+        if group_end - words[-1]["fin"] > 0.4:      # pas de sous-titre figé pendant un long silence
+            group_end = words[-1]["fin"] + 0.4
+        for j, w in enumerate(words):
+            start = w["debut"]
+            end = words[j + 1]["debut"] if j + 1 < len(words) else group_end
+            if end <= start:
+                continue
+            parts = []
+            for k, other in enumerate(words):
+                txt = _ass_escape(other["mot"].upper())
+                parts.append(f"{{\\c{YELLOW}&\\fscx112\\fscy112}}{txt}{{\\r}}" if k == j else txt)
+            pop = "{\\fscx85\\fscy85\\t(0,90,\\fscx100\\fscy100)}" if j == 0 else ""
+            ev.append(f"Dialogue: 0,{_ass_ts(start)},{_ass_ts(end)},Sub,,0,0,0,,{pop}{' '.join(parts)}")
+    path.write_text(head + "\n".join(ev) + "\n", encoding="utf-8")
+
+
+# ====================================================================== fournisseurs
 
 class VideoProvider:
     name = "base"
@@ -83,121 +166,103 @@ class MockProvider(VideoProvider):
 
     def produce(self, post: dict, state: dict) -> dict:
         d = self.out_dir(post)
-        tl = build_timeline(post, state["regles"]["secondes_par_plan"])
+        voice = media.Voice(None, 0, media.estimate_words(post["voix_off"]), "estimation")
+        voice.duration = voice.words[-1]["fin"] + 0.35
+        tl = build_timeline(post, state["regles"]["secondes_par_plan"], voice)
         write_json(d / "render_plan.json", {"post": post["id_post"], "format": f"{WIDTH}x{HEIGHT}", **tl})
         write_srt(tl, d / "subtitles.srt")
+        write_ass(tl, d / "subtitles.ass", self.s.subtitle_font)
         return {"video_path": None, "render_plan": str(d / "render_plan.json"), "duree_s": tl["duree_s"],
                 "nb_plans": len(tl["plans"]), "provider": self.name}
 
 
 class FFmpegProvider(VideoProvider):
-    """Rendu local. Sert aussi d'assembleur final pour les fournisseurs API."""
+    """Rendu local. Sert aussi d'assembleur final pour les fournisseurs API vidéo."""
     name = "ffmpeg"
 
-    def _tts(self, post: dict, d: Path) -> Path | None:
-        if self.s.tts_provider != "elevenlabs" or not self.s.elevenlabs_api_key:
-            return None
-        if self.s.dry_run:
-            print(f"[tts] DRY_RUN : synthèse ElevenLabs ignorée pour {post['id_post']}.")
-            return None
-        req = urllib.request.Request(
-            f"https://api.elevenlabs.io/v1/text-to-speech/{self.s.elevenlabs_voice_id}",
-            data=json.dumps({"text": post["voix_off"], "model_id": "eleven_multilingual_v2"}).encode(),
-            headers={"xi-api-key": self.s.elevenlabs_api_key, "Content-Type": "application/json",
-                     "Accept": "audio/mpeg"},
-            method="POST",
-        )
-        path = d / "voice.mp3"
-        with urllib.request.urlopen(req, timeout=120) as resp:
-            path.write_bytes(resp.read())
-        return path
-
     @staticmethod
-    def _probe_duration(path: Path) -> float:
-        out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
-                              "default=nw=1:nk=1", str(path)], capture_output=True, text=True, check=True)
-        return float(out.stdout.strip())
+    def _ken_burns(move: str, frames: int) -> str:
+        n = max(frames - 1, 1)
+        center_x, center_y = "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"
+        z, x, y = {
+            "punch": (f"1.18-0.18*on/{n}", center_x, center_y),          # recul rapide = choc à 0 s
+            "zoom_avant": (f"1+0.12*on/{n}", center_x, center_y),
+            "zoom_arriere": (f"1.12-0.12*on/{n}", center_x, center_y),
+            "panoramique_droite": ("1.15", f"(iw-iw/zoom)*on/{n}", center_y),
+            "panoramique_haut": ("1.15", center_x, f"(ih-ih/zoom)*(1-on/{n})"),
+        }[move]
+        return (f"scale={WIDTH * 2}:{HEIGHT * 2}:force_original_aspect_ratio=increase:flags=lanczos,"
+                f"crop={WIDTH * 2}:{HEIGHT * 2},"
+                f"zoompan=z='{z}':x='{x}':y='{y}':d={frames}:s={WIDTH}x{HEIGHT}:fps={FPS},"
+                "eq=contrast=1.05:saturation=1.12,format=yuv420p")
 
-    def _escape(self, text: str) -> str:
-        return text.replace("\\", "\\\\").replace(":", "\\:").replace("'", "’").replace("%", "\\%").replace(",", "\\,")
-
-    @staticmethod
-    def _wrap(text: str, width: int = 16) -> list[str]:
-        lines, cur = [], ""
-        for w in text.split():
-            if cur and len(cur) + 1 + len(w) > width:
-                lines.append(cur)
-                cur = w
-            else:
-                cur = f"{cur} {w}".strip()
-        return lines + ([cur] if cur else [])
+    def _segment(self, cut: dict, source: Path, is_clip: bool, dest: Path) -> Path:
+        frames = max(1, round((cut["fin"] - cut["debut"]) * FPS))
+        if is_clip:
+            vf = (f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,crop={WIDTH}:{HEIGHT},"
+                  f"fps={FPS},format=yuv420p")
+            src = ["-stream_loop", "-1", "-i", str(source)]
+        else:
+            vf = self._ken_burns(cut["mouvement"], frames)
+            src = ["-i", str(source)]
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *src, "-vf", vf, "-frames:v", str(frames),
+                        "-r", str(FPS), "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+                        str(dest)], check=True)
+        return dest
 
     def assemble(self, post: dict, state: dict, clips: list[Path] | None = None) -> dict:
         if not shutil.which("ffmpeg"):
             raise RuntimeError("FFmpeg introuvable : installez-le ou utilisez VIDEO_PROVIDER=mock.")
         d = self.out_dir(post)
-        voice = self._tts(post, d)
-        duration = self._probe_duration(voice) if voice else None
-        tl = build_timeline(post, state["regles"]["secondes_par_plan"], duration)
+        voice = media.voice_over(self.s, post, d)
+        images = None if clips else media.scene_images(self.s, post)
+        tl = build_timeline(post, state["regles"]["secondes_par_plan"], voice)
         write_json(d / "render_plan.json", {"post": post["id_post"], "format": f"{WIDTH}x{HEIGHT}", **tl})
-        srt = d / "subtitles.srt"
-        write_srt(tl, srt)
+        write_srt(tl, d / "subtitles.srt")
+        write_ass(tl, d / "subtitles.ass", self.s.subtitle_font)
 
-        # 1) Un segment par plan : clip fourni par l'API, sinon fond coloré animé (zoom lent).
-        seg_list = d / "segments.txt"
+        # 1) Un segment vidéo par plan.
         seg_paths = []
         for i, cut in enumerate(tl["plans"]):
-            seg = d / f"seg_{i:02d}.mp4"
-            length = cut["fin"] - cut["debut"]
-            if clips:
-                src = ["-stream_loop", "-1", "-i", str(clips[cut["scene"] % len(clips)])]
-            else:
-                color = PALETTE[cut["scene"] % len(PALETTE)]
-                src = ["-f", "lavfi", "-i", f"color=c={color}:s={WIDTH}x{HEIGHT}:r={FPS}"]
-            vf = (f"scale={WIDTH * 1.15:.0f}:{HEIGHT * 1.15:.0f},"
-                  f"crop={WIDTH}:{HEIGHT}:(iw-{WIDTH})/2+{(i % 3 - 1) * 20}*t:(ih-{HEIGHT})/2,"
-                  f"format=yuv420p")
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *src, "-t", f"{length:.2f}",
-                            "-vf", vf, "-r", str(FPS), "-an", "-c:v", "libx264", "-preset", "ultrafast",
-                            str(seg)], check=True)
-            seg_paths.append(seg)
-        seg_list.write_text("".join(f"file '{p.name}'\n" for p in seg_paths), encoding="utf-8")
+            sources = clips or images
+            seg_paths.append(self._segment(cut, sources[cut["scene"] % len(sources)], bool(clips),
+                                           d / f"seg_{i:02d}.mp4"))
+        (d / "segments.txt").write_text("".join(f"file '{p.name}'\n" for p in seg_paths), encoding="utf-8")
 
-        # 2) Concaténation + hook (0-2 s) + sous-titres dynamiques + audio.
-        font = "DejaVu Sans"
-        # Les tailles ASS sont exprimées dans une hauteur de référence de 288 px (mise à l'échelle par libass).
-        style = (f"FontName={font},FontSize=13,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,"
-                 "BorderStyle=1,Outline=2,Shadow=1,Alignment=2,MarginV=55")
-        hook_lines = self._wrap(post["texte_ecran_hook"].upper())
-        draw = [f"drawtext=font='{font}':text='{self._escape(line)}':fontcolor=yellow:fontsize=96:borderw=7:"
-                f"x=(w-text_w)/2:y=h*0.20+{i * 120}:enable='between(t,0,2)'" for i, line in enumerate(hook_lines)]
-        vf = ",".join(draw + [f"subtitles={srt.name}:force_style='{style}'"])
-        audio_in = ["-i", str(voice)] if voice else ["-f", "lavfi", "-t", f"{tl['duree_s']:.2f}",
-                                                     "-i", "anullsrc=r=44100:cl=stereo"]
-        music = Path(self.s.background_music_path) if self.s.background_music_path else None
-        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", seg_list.name,
-               *audio_in]
-        if music and music.exists():
-            cmd += ["-stream_loop", "-1", "-i", str(music.resolve()), "-filter_complex",
-                    f"[0:v]{vf}[v];[2:a]volume=0.1[m];[1:a][m]amix=inputs=2:duration=first[a]",
-                    "-map", "[v]", "-map", "[a]"]
+        # 2) Concaténation + sous-titres ASS (hook inclus) + audio normalisé.
+        dur = f"{tl['duree_s']:.3f}"
+        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", "segments.txt"]
+        if voice.audio_path:
+            cmd += ["-i", voice.audio_path.name]
+            voice_chain = "[1:a]apad,atrim=0:" + dur + "[vo]"
         else:
-            cmd += ["-vf", vf, "-map", "0:v", "-map", "1:a"]
-        cmd += ["-t", f"{tl['duree_s']:.2f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
-                "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "final.mp4"]
+            cmd += ["-f", "lavfi", "-t", dur, "-i", "anullsrc=r=44100:cl=stereo"]
+            voice_chain = "[1:a]anull[vo]"
+        music = Path(self.s.background_music_path) if self.s.background_music_path else None
+        if music and music.exists():
+            cmd += ["-stream_loop", "-1", "-i", str(music.resolve())]
+            audio = f"{voice_chain};[2:a]volume=0.12,atrim=0:{dur}[m];[vo][m]amix=inputs=2:duration=first:normalize=0[mix];" \
+                    "[mix]loudnorm=I=-14:TP=-1.5:LRA=11[a]"
+        else:
+            audio = f"{voice_chain};[vo]loudnorm=I=-14:TP=-1.5:LRA=11[a]"
+        cmd += ["-filter_complex", f"[0:v]ass=subtitles.ass[v];{audio}", "-map", "[v]", "-map", "[a]",
+                "-t", dur, "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
+                "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-movflags", "+faststart",
+                "final.mp4"]
         subprocess.run(cmd, check=True, cwd=d)
         for p in seg_paths:
             p.unlink(missing_ok=True)
+        (d / "segments.txt").unlink(missing_ok=True)
         return {"video_path": str(d / "final.mp4"), "render_plan": str(d / "render_plan.json"),
                 "duree_s": tl["duree_s"], "nb_plans": len(tl["plans"]), "provider": self.name,
-                "voix": "elevenlabs" if voice else "silencieuse (TTS non configuré)"}
+                "voix": voice.source, "images": "clips API" if clips else self.s.image_provider}
 
     def produce(self, post: dict, state: dict) -> dict:
         return self.assemble(post, state)
 
 
 class ApiVideoProvider(FFmpegProvider):
-    """Squelette générique pour Kling / EveryGen / Skydive : 1 clip par scène, puis assemblage FFmpeg."""
+    """Squelette générique Kling / EveryGen / Skydive : 1 clip par scène, puis assemblage FFmpeg."""
 
     def __init__(self, s: Settings, name: str):
         super().__init__(s)
@@ -220,11 +285,11 @@ class ApiVideoProvider(FFmpegProvider):
         return dest
 
     def produce(self, post: dict, state: dict) -> dict:
-        if self.s.dry_run:
-            print(f"[{self.name}] DRY_RUN : aucun appel API vidéo, plan de montage seulement.")
-            return MockProvider(self.s).produce(post, state)
         d = self.out_dir(post)
-        clips = [self._request_clip(p, d / f"clip_{i}.mp4") for i, p in enumerate(post["scenes_visuelles"])]
+        clips = []
+        for i, p in enumerate(post["scenes_visuelles"]):
+            dest = d / f"clip_{i}.mp4"
+            clips.append(dest if dest.exists() else self._request_clip(p, dest))
         return self.assemble(post, state, clips)
 
 
@@ -240,11 +305,12 @@ def get_provider(s: Settings) -> VideoProvider:
 
 def produce_batch(s: Settings, state: dict, posts: list[dict]) -> list[dict]:
     provider = get_provider(s)
-    simulated = provider.name == "mock" or s.dry_run
+    api_video = isinstance(provider, ApiVideoProvider)
     for post in posts:
-        budget.check(s, s.cost_per_video_eur, f"video:{post['id_post']}")
+        if api_video:
+            budget.check(s, s.cost_per_video_eur, f"video:{post['id_post']}")
         result = provider.produce(post, state)
-        budget.record(s, 0.0 if simulated else s.cost_per_video_eur, f"video:{post['id_post']}",
-                      simulated=simulated, provider=provider.name)
+        if api_video:
+            budget.record(s, s.cost_per_video_eur, f"video:{post['id_post']}", provider=provider.name)
         post.update({"production": result, "statut": "produit"})
     return posts

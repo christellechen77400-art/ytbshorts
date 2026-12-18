@@ -218,4 +218,21 @@ def generate_batch(s: Settings, state: dict) -> dict:
     batch = {"batch": batch_no, "genere_le": now_iso(), "source": source,
              "strategy_version": state["version"], "allocation": state["allocation_batch_suivant"], "posts": posts}
     write_json(s.output_dir / "batches" / f"batch_{batch_no:03d}.json", batch)
+    (s.output_dir / "batches" / f"batch_{batch_no:03d}.md").write_text(to_markdown(batch, state), encoding="utf-8")
     return batch
+
+
+def to_markdown(batch: dict, state: dict) -> str:
+    """Version lisible du batch, pour la relecture humaine."""
+    L = [f"# Batch {batch['batch']} — {state['niche']['nom']}", "",
+         f"Source : {batch['source']} · stratégie v{batch['strategy_version']} · allocation {batch['allocation']}", ""]
+    for p in batch["posts"]:
+        fmt = state["sous_formats"].get(p["sous_format"], {}).get("nom", "")
+        L += [f"## {p['id_post']} — format {p['sous_format']} « {fmt} »", "",
+              f"**Titre :** {p['titre_seo']}  ", f"**Hook écran (0-2 s) :** {p['texte_ecran_hook']}  ",
+              f"**Contrôle qualité :** {', '.join(p['controle_qualite'])} ({p['nb_mots_voix_off']} mots)", "",
+              f"**Voix off :** {p['voix_off']}", "", "**Scènes :**"]
+        L += [f"{i}. {sc}" for i, sc in enumerate(p["scenes_visuelles"], 1)]
+        L += ["", f"**Description :** {p['description_hashtags']}  ",
+              f"**Commentaire épinglé :** {p['cta_commentaire_epingle']}", "", "---", ""]
+    return "\n".join(L)

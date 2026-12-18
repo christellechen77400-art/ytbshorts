@@ -7,14 +7,17 @@ nouvelle variante de test, synthèse) ; sans clé API, un rédacteur local prend
 Règles :
 1. Moyenne « % regardé vs swipé » < 65 %  → réécriture des règles de hook (plus directes, choc visuel dès 0 s).
 2. Moyenne « % rétention » < 70 %         → phrases raccourcies (−4 mots, min 6) et 1 plan toutes les 2,5 s max.
-3. Le sous-format au score composite le plus faible est ÉLIMINÉ.
-4. Batch suivant : 70 % pour le sous-format gagnant, 30 % pour une NOUVELLE variante de test.
+3. Le sous-format au score composite le plus faible est ÉLIMINÉ, mais seulement s'il est à au moins
+   10 points sous le score MÉDIAN des sous-formats testés (prudence : 8 posts = petit échantillon).
+   Sinon il reste en SURSIS et garde une place dans les 30 % de test.
+4. Batch suivant : 70 % pour le sous-format gagnant, 30 % pour une NOUVELLE variante de test
+   (partagés avec le format en sursis le cas échéant).
 5. strategy_state.json est versionné, la raison exacte est consignée dans evolution_log.md.
 """
 from __future__ import annotations
 
 import string
-from statistics import mean
+from statistics import mean, median
 
 from config import Settings
 from pipeline import llm
@@ -22,6 +25,7 @@ from pipeline.state import load_posts, log_evolution, now_iso, save_posts, save_
 from pipeline.youtube_client import collect_metrics
 
 WINNER_SHARE = 0.70
+MIN_GAP_TO_ELIMINATE = 10.0   # points de score composite sous la médiane
 METRIC_KEYS = ["vues", "taux_regarde_vs_swipe", "duree_moyenne_vue_s", "pct_retention",
                "abonnes_gagnes", "partages", "commentaires"]
 
@@ -101,7 +105,9 @@ def _local_rewrite(state: dict, ctx: dict) -> dict:
             "angle_hook": "Résultat en 10 secondes, regarde",
         },
         "synthese": (f"Le sous-format {ctx['gagnant']} domine (score {ctx['par_format'][ctx['gagnant']]['score']}). "
-                     f"Le sous-format {ctx['elimine']} est éliminé. Variante de test dérivée du gagnant ajoutée."),
+                     + (f"Le sous-format {ctx['elimine']} est éliminé. " if ctx["elimine"]
+                        else f"Aucun format éliminé (écart insuffisant), {ctx['sursis']} reste en sursis. ")
+                     + "Variante de test dérivée du gagnant ajoutée."),
     }
 
 
@@ -126,7 +132,12 @@ def run_audit(s: Settings, state: dict, posts: list[dict] | None = None) -> dict
     par_format = {k: aggregate([p for p in posts if p["sous_format"] == k]) for k in formats_in_batch}
     glob = aggregate(posts)
     ranking = sorted(par_format, key=lambda k: par_format[k]["score"], reverse=True)
-    winner, loser = ranking[0], (ranking[-1] if len(ranking) > 1 else None)
+    winner = ranking[0]
+    weakest = ranking[-1] if len(ranking) > 1 else None
+    med = round(median(par_format[k]["score"] for k in ranking), 1)
+    gap = round(med - par_format[weakest]["score"], 1) if weakest else 0.0
+    loser = weakest if weakest and gap >= MIN_GAP_TO_ELIMINATE else None
+    on_probation = weakest if weakest and not loser else None
 
     seuils = state["seuils"]
     rewrite_hooks = glob["taux_regarde_vs_swipe"] < seuils["regarde_vs_swipe_min"]
@@ -146,12 +157,17 @@ def run_audit(s: Settings, state: dict, posts: list[dict] | None = None) -> dict
     if loser:
         decisions.append(f"élimination de {loser}")
         reasons.append(f"Sous-format {loser} « {state['sous_formats'][loser]['nom']} » ÉLIMINÉ : score le plus faible "
-                       f"({par_format[loser]['score']}/100 contre {par_format[winner]['score']} pour {winner}).")
+                       f"({par_format[loser]['score']}/100), {gap} points sous la médiane ({med}) ≥ {MIN_GAP_TO_ELIMINATE:.0f}.")
+    if on_probation:
+        decisions.append(f"sursis pour {on_probation}")
+        reasons.append(f"Sous-format {on_probation} « {state['sous_formats'][on_probation]['nom']} » en SURSIS : dernier "
+                       f"({par_format[on_probation]['score']}/100) mais seulement {gap} points sous la médiane ({med}) "
+                       f"< {MIN_GAP_TO_ELIMINATE:.0f} → pas d'élimination sur un si petit échantillon, il reste testé.")
     reasons.append(f"Gagnant : {winner} « {state['sous_formats'][winner]['nom']} » (score {par_format[winner]['score']}/100, "
                    f"{par_format[winner]['vues']:.0f} vues moyennes).")
 
     ctx = {"audit_no": audit_no, "par_format": par_format, "global": glob, "gagnant": winner,
-           "elimine": loser, "reecrire_hooks": rewrite_hooks, "decisions": decisions}
+           "elimine": loser, "sursis": on_probation, "reecrire_hooks": rewrite_hooks, "decisions": decisions}
     written = _llm_rewrite(s, state, ctx) if llm.available(s) else _local_rewrite(state, ctx)
 
     # --- Application des décisions au state ---
@@ -170,10 +186,19 @@ def run_audit(s: Settings, state: dict, posts: list[dict] | None = None) -> dict
                      "cree_le": now_iso()}
     new_state["sous_formats"] = fmts
 
+    if on_probation:
+        fmts[on_probation].update({"statut": "actif", "sursis_audit": audit_no})
     n_win = round(s.batch_size * WINNER_SHARE)
-    new_state["allocation_batch_suivant"] = {winner: n_win, new_key: s.batch_size - n_win}
-    reasons.append(f"Allocation du batch suivant : {winner} = {n_win} posts (70 %), nouvelle variante {new_key} "
-                   f"« {written['nouvelle_variante']['nom']} » = {s.batch_size - n_win} posts (30 %).")
+    n_test = s.batch_size - n_win
+    if on_probation and n_test >= 2:
+        n_prob = n_test // 2
+        alloc = {winner: n_win, new_key: n_test - n_prob, on_probation: n_prob}
+    else:
+        alloc = {winner: n_win, new_key: n_test}
+    new_state["allocation_batch_suivant"] = alloc
+    test_txt = ", ".join(f"{k} = {v}" for k, v in alloc.items() if k != winner)
+    reasons.append(f"Allocation du batch suivant : {winner} = {n_win} posts (70 %), test (30 %) : {test_txt} "
+                   f"(nouvelle variante {new_key} « {written['nouvelle_variante']['nom']} »).")
 
     regles = dict(state["regles"])
     regles["hook"] = written["regles_hook"]
@@ -194,13 +219,14 @@ def run_audit(s: Settings, state: dict, posts: list[dict] | None = None) -> dict
 
     audit_record = {
         "audit": audit_no, "date": now_iso(), "posts": [p["id_post"] for p in posts],
-        "global": glob, "par_format": par_format, "gagnant": winner, "elimine": loser,
+        "global": glob, "par_format": par_format, "gagnant": winner, "elimine": loser, "sursis": on_probation,
+        "mediane": med, "ecart_dernier_mediane": gap,
         "nouvelle_variante": new_key, "hooks_reecrits": rewrite_hooks, "rythme_accelere": speed_up,
         "synthese": written["synthese"], "source_redaction": "llm" if llm.available(s) else "locale",
         "raisons": reasons,
     }
     new_state["audits"] = state.get("audits", []) + [audit_record]
-    new_state = save_state(s, new_state, reason=f"Audit {audit_no} : gagnant {winner}, éliminé {loser}, variante {new_key}")
+    new_state = save_state(s, new_state, reason=f"Audit {audit_no} : gagnant {winner}, éliminé {loser or 'aucun'}, sursis {on_probation or 'aucun'}, variante {new_key}")
 
     # --- Persistance des métriques par post ---
     audited = {p["id_post"]: p for p in posts}

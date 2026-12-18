@@ -1,6 +1,6 @@
 # Pilotage Shorts — IA & outils de productivité
 
-*18/12/2026 11:20 — mode **DRY_RUN (simulation, rien n'est publié)** — strategy_state v6*
+*18/12/2026 15:37 — mode **DRY_RUN (simulation, rien n'est publié)** — strategy_state v6*
 
 ## Indicateurs clés
 
@@ -23,9 +23,9 @@ Moyennes : regardé vs swipé **67.3 %**, rétention **67.6 %**, score **59.8/10
 
 - % regardé vs swipé moyen = 67.3 % ≥ 65.0 % → hooks conservés.
 - % rétention moyen = 67.6 % < 70.0 % → phrases raccourcies et 1 plan toutes les 2,5 s.
-- Sous-format C « Top 3 express » ÉLIMINÉ : score le plus faible (47.7/100 contre 66.1 pour A).
+- Sous-format C « Top 3 express » ÉLIMINÉ : score le plus faible (47.7/100), 13.8 points sous la médiane (61.5) ≥ 10.
 - Gagnant : A « L'outil IA caché » (score 66.1/100, 4254 vues moyennes).
-- Allocation du batch suivant : A = 6 posts (70 %), nouvelle variante D « L'outil IA caché — version démo directe » = 2 posts (30 %).
+- Allocation du batch suivant : A = 6 posts (70 %), test (30 %) : D = 2 (nouvelle variante D « L'outil IA caché — version démo directe »).
 
 > Le sous-format A domine (score 66.1). Le sous-format C est éliminé. Variante de test dérivée du gagnant ajoutée.
 

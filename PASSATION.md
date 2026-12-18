@@ -1,20 +1,21 @@
 # Passation — Pipeline YouTube Shorts
 
-## État au 18/12/2026 (lot 0 : fondations)
-- Les 4 modules sont codés et testés en DRY_RUN : 6 tests unitaires OK, simulation complète OK (`docs/exemple_simulation/`).
-- Niche retenue par défaut : **IA & outils de productivité** (72,5/100) ; Top 3 complété par Finance perso (69) et Business en ligne (64).
-- Simulation : l'audit 1 élimine C « Top 3 express », garde A « L'outil IA caché » comme gagnant, crée la variante D, passe en 1 plan / 2,5 s et phrases ≤ 8 mots ; Batch 2 = 6 A + 2 D.
-- Rendu FFmpeg réel vérifié : MP4 1080x1920 de 40,7 s, hook 0-2 s, sous-titres dynamiques (≈ 16 s de rendu par vidéo).
-- Appel Claude vérifié jusqu'à l'envoi réseau avec le SDK `anthropic` 2.22 (paramètres acceptés) ; garde-fou budget vérifié.
+## État au 18/12/2026 (lot 1 : prêt pour le réel)
+- Les 4 modules tournent en DRY_RUN : 10 tests unitaires OK, simulation complète OK (`docs/exemple_simulation/`).
+- Niche par défaut : **IA & outils de productivité** (72,5/100).
+- **Rendu vidéo** (`pipeline/video_provider.py` + `pipeline/media.py`) : une image par scène avec effet Ken Burns, coupes calées sur les mots, hook 0-2 s, sous-titres ASS mot à mot (mot prononcé en jaune), son à −14 LUFS. Rendu ≈ 40 s par Short. Vérifié en local avec images gratuites et voix factice en cache.
+- **ElevenLabs** intégré via `/v1/text-to-speech/{voice}/with-timestamps` (sous-titres calés sur la vraie voix) ; **Replicate FLUX schnell** pour les images IA. Les deux ont été vérifiés dans les SDK officiels, mais pas encore appelés pour de vrai (clés requises, et hôtes bloqués depuis l'environnement cloud).
+- **Règle de prudence** : un format n'est éliminé que s'il est ≥ 10 points sous la médiane ; sinon sursis (1 place de test).
+- **Diagnostic** : `python3 main.py doctor [--online]`, sans jamais afficher de secret.
+- Nouvelles commandes : `doctor`, `youtube-login`, `render --post P001`. Relecture : `output/batches/batch_NNN.md`.
 
-## Ce qui n'est PAS encore vérifié (nécessite les clés de Christelle)
-- Vraie génération Claude (qualité des scripts, coût réel par batch).
-- Upload et programmation YouTube, lecture YouTube Analytics (OAuth + audit de conformité Google possible).
-- ElevenLabs et API vidéo (Kling / EveryGen / Skydive) : `_request_clip` est un squelette générique à adapter au contrat du fournisseur.
-- Scènes visuelles : le rendu local utilise des fonds colorés ; les vrais visuels viendront de l'API vidéo ou d'un générateur d'images à brancher.
+## Parcours manuel de Christelle (une étape à la fois, OK avant la suivante)
+0. Projet sur le Mac + dépendances + `.env`.
+1. Clé Claude → `generate` → relecture des 8 scripts.
+2. Rendu d'un Short gratuit (`render`).
+3. ElevenLabs (clé + voix) → `render`. Optionnel : Replicate.
+4. Google Cloud OAuth → `secrets/client_secret.json` → `youtube-login`.
+5. `DRY_RUN=false` + 1 cycle manuel, vérification dans YouTube Studio.
+6. Cron quotidien.
 
-## Prochains lots proposés
-1. Brancher la clé Claude, `init --reset`, un `cycle` en DRY_RUN : relire 8 vrais scripts.
-2. Générateur d'images 9:16 par scène (pour des vidéos crédibles sans API vidéo payante) + voix ElevenLabs.
-3. OAuth YouTube + premier upload en privé, puis `DRY_RUN=false` et cron quotidien.
-4. Mise à jour du catalogue de niches à partir des vraies données après 2 audits.
+Étape en cours : voir la dernière réponse de la conversation (démarrage : étape 0).

@@ -1,6 +1,6 @@
 {
   "version": 6,
-  "created_at": "2026-12-18T11:20:35+00:00",
+  "created_at": "2026-12-18T15:37:24+00:00",
   "niche": {
     "id": "ia_outils",
     "nom": "IA & outils de productivité",
@@ -67,7 +67,7 @@
       "hook_ecran": "Ce site remplace 50 €/mois",
       "statut": "actif",
       "origine": "initial",
-      "cree_le": "2026-12-18T11:20:35+00:00",
+      "cree_le": "2026-12-18T15:37:24+00:00",
       "dernier_score": 66.1
     },
     "B": {
@@ -77,7 +77,7 @@
       "hook_ecran": "Tu utilises ChatGPT mal",
       "statut": "en_reserve",
       "origine": "initial",
-      "cree_le": "2026-12-18T11:20:35+00:00",
+      "cree_le": "2026-12-18T15:37:24+00:00",
       "dernier_score": 61.5
     },
     "C": {
@@ -87,9 +87,9 @@
       "hook_ecran": "3 IA pour freelances",
       "statut": "elimine",
       "origine": "initial",
-      "cree_le": "2026-12-18T11:20:35+00:00",
+      "cree_le": "2026-12-18T15:37:24+00:00",
       "dernier_score": 47.7,
-      "elimine_le": "2026-12-18T11:20:35+00:00",
+      "elimine_le": "2026-12-18T15:37:24+00:00",
       "raison": "score 47.7 (audit 1)"
     },
     "D": {
@@ -98,7 +98,7 @@
       "angle_hook": "Résultat en 10 secondes, regarde",
       "statut": "actif",
       "origine": "audit_1_variante_de_A",
-      "cree_le": "2026-12-18T11:20:35+00:00"
+      "cree_le": "2026-12-18T15:37:24+00:00"
     }
   },
   "allocation_batch_suivant": {
@@ -139,7 +139,7 @@
   "audits": [
     {
       "audit": 1,
-      "date": "2026-12-18T11:20:35+00:00",
+      "date": "2026-12-18T15:37:24+00:00",
       "posts": [
         "P001",
         "P002",
@@ -153,7 +153,7 @@
       "global": {
         "vues": 2889.1,
         "taux_regarde_vs_swipe": 67.3,
-        "duree_moyenne_vue_s": 27.7,
+        "duree_moyenne_vue_s": 28.0,
         "pct_retention": 67.6,
         "abonnes_gagnes": 11.1,
         "partages": 15.6,
@@ -166,7 +166,7 @@
         "A": {
           "vues": 4254,
           "taux_regarde_vs_swipe": 72.7,
-          "duree_moyenne_vue_s": 29.5,
+          "duree_moyenne_vue_s": 29.9,
           "pct_retention": 72.7,
           "abonnes_gagnes": 17.7,
           "partages": 24.7,
@@ -178,7 +178,7 @@
         "B": {
           "vues": 3075.7,
           "taux_regarde_vs_swipe": 68.7,
-          "duree_moyenne_vue_s": 27.4,
+          "duree_moyenne_vue_s": 27.8,
           "pct_retention": 66.9,
           "abonnes_gagnes": 11.3,
           "partages": 16,
@@ -190,7 +190,7 @@
         "C": {
           "vues": 562,
           "taux_regarde_vs_swipe": 57.0,
-          "duree_moyenne_vue_s": 25.4,
+          "duree_moyenne_vue_s": 25.7,
           "pct_retention": 61.0,
           "abonnes_gagnes": 1,
           "partages": 1.5,
@@ -202,6 +202,9 @@
       },
       "gagnant": "A",
       "elimine": "C",
+      "sursis": null,
+      "mediane": 61.5,
+      "ecart_dernier_mediane": 13.8,
       "nouvelle_variante": "D",
       "hooks_reecrits": false,
       "rythme_accelere": true,
@@ -210,42 +213,42 @@
       "raisons": [
         "% regardé vs swipé moyen = 67.3 % ≥ 65.0 % → hooks conservés.",
         "% rétention moyen = 67.6 % < 70.0 % → phrases raccourcies et 1 plan toutes les 2,5 s.",
-        "Sous-format C « Top 3 express » ÉLIMINÉ : score le plus faible (47.7/100 contre 66.1 pour A).",
+        "Sous-format C « Top 3 express » ÉLIMINÉ : score le plus faible (47.7/100), 13.8 points sous la médiane (61.5) ≥ 10.",
         "Gagnant : A « L'outil IA caché » (score 66.1/100, 4254 vues moyennes).",
-        "Allocation du batch suivant : A = 6 posts (70 %), nouvelle variante D « L'outil IA caché — version démo directe » = 2 posts (30 %)."
+        "Allocation du batch suivant : A = 6 posts (70 %), test (30 %) : D = 2 (nouvelle variante D « L'outil IA caché — version démo directe »)."
       ]
     }
   ],
-  "updated_at": "2026-12-18T11:20:35+00:00",
+  "updated_at": "2026-12-18T15:37:24+00:00",
   "version_history": [
     {
       "version": 1,
-      "date": "2026-12-18T11:20:35+00:00",
+      "date": "2026-12-18T15:37:24+00:00",
       "raison": "Initialisation : niche « IA & outils de productivité » sélectionnée"
     },
     {
       "version": 2,
-      "date": "2026-12-18T11:20:35+00:00",
+      "date": "2026-12-18T15:37:24+00:00",
       "raison": "Batch 1 généré (8 posts, source simulation_locale)"
     },
     {
       "version": 3,
-      "date": "2026-12-18T11:20:35+00:00",
+      "date": "2026-12-18T15:37:24+00:00",
       "raison": "8 post(s) programmé(s) (simulation)"
     },
     {
       "version": 4,
-      "date": "2026-12-18T11:20:35+00:00",
-      "raison": "Audit 1 : gagnant A, éliminé C, variante D"
+      "date": "2026-12-18T15:37:24+00:00",
+      "raison": "Audit 1 : gagnant A, éliminé C, sursis aucun, variante D"
     },
     {
       "version": 5,
-      "date": "2026-12-18T11:20:35+00:00",
+      "date": "2026-12-18T15:37:24+00:00",
       "raison": "Batch 2 généré (8 posts, source simulation_locale)"
     },
     {
       "version": 6,
-      "date": "2026-12-18T11:20:35+00:00",
+      "date": "2026-12-18T15:37:24+00:00",
       "raison": "8 post(s) programmé(s) (simulation)"
     }
   ],

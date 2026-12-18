@@ -95,5 +95,88 @@ class PipelineDryRunTest(unittest.TestCase):
             check(self.s, 2.0, "test")
 
 
+class ProbationRuleTest(unittest.TestCase):
+    setUp = PipelineDryRunTest.setUp
+    tearDown = PipelineDryRunTest.tearDown
+    _batch = PipelineDryRunTest._batch
+
+    def test_close_scores_keep_weakest_on_probation(self):
+        niche_analyzer.run(self.s)
+        self._batch()
+        saved = dict(youtube_client.SIM_PROFILES)
+        try:  # B et C proches : l'écart du dernier avec la médiane sera < 10 points
+            youtube_client.SIM_PROFILES.update({"A": (1.3, 76, 74), "B": (1.0, 66, 67), "C": (0.97, 65, 66)})
+            record = optimizer.run_audit(self.s, load_state(self.s))
+        finally:
+            youtube_client.SIM_PROFILES.clear()
+            youtube_client.SIM_PROFILES.update(saved)
+        self.assertLess(record["ecart_dernier_mediane"], optimizer.MIN_GAP_TO_ELIMINATE)
+        self.assertIsNone(record["elimine"])
+        state = load_state(self.s)
+        sursis = record["sursis"]
+        self.assertEqual(state["sous_formats"][sursis]["statut"], "actif")
+        alloc = state["allocation_batch_suivant"]
+        self.assertEqual(alloc[record["gagnant"]], 6)
+        self.assertEqual(alloc[sursis], 1)
+        self.assertEqual(alloc[record["nouvelle_variante"]], 1)
+        self.assertEqual(sum(alloc.values()), 8)
+
+
+class MediaTest(unittest.TestCase):
+    def test_words_from_elevenlabs_alignment(self):
+        from pipeline.media import words_from_alignment
+        text = "Salut à tous"
+        starts = [i * 0.1 for i in range(len(text))]
+        words = words_from_alignment({"characters": list(text), "character_start_times_seconds": starts,
+                                      "character_end_times_seconds": [x + 0.1 for x in starts]})
+        self.assertEqual([w["mot"] for w in words], ["Salut", "à", "tous"])
+        self.assertAlmostEqual(words[1]["debut"], 0.6)
+        self.assertAlmostEqual(words[2]["fin"], 1.2)
+
+    def test_ass_subtitles_highlight_each_word(self):
+        from pipeline.media import Voice, estimate_words
+        tmp = Path(tempfile.mkdtemp())
+        post = {"voix_off": "un deux trois quatre cinq six sept", "texte_ecran_hook": "Regarde ça",
+                "scenes_visuelles": ["a", "b", "c", "d"]}
+        words = estimate_words(post["voix_off"])
+        tl = video_provider.build_timeline(post, 2.5, Voice(None, words[-1]["fin"] + 0.35, words, "test"))
+        video_provider.write_ass(tl, tmp / "s.ass", "Arial")
+        ass = (tmp / "s.ass").read_text(encoding="utf-8")
+        self.assertEqual(ass.count("Style: Sub"), 1)
+        self.assertEqual(ass.count(",Sub,"), 7)          # un événement par mot prononcé
+        self.assertIn("REGARDE ÇA", ass)
+        self.assertEqual(tl["plans"][0]["debut"], 0.0)
+        self.assertAlmostEqual(tl["plans"][-1]["fin"], tl["duree_s"])
+        shutil.rmtree(tmp)
+
+
+class DoctorTest(unittest.TestCase):
+    def test_doctor_never_prints_secret_values(self):
+        import io
+        import os
+        from contextlib import redirect_stdout
+        import check_setup
+        secrets = {"ANTHROPIC_API_KEY": "sk-ant-SECRET-123456", "ELEVENLABS_API_KEY": "sk_SECRET_ELEVEN",
+                   "ELEVENLABS_VOICE_ID": "VOICESECRET", "REPLICATE_API_TOKEN": "r8_SECRET_REPL",
+                   "TTS_PROVIDER": "elevenlabs", "IMAGE_PROVIDER": "replicate"}
+        old = {k: os.environ.get(k) for k in secrets}
+        os.environ.update(secrets)
+        try:
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                check_setup.run(online=False)
+        finally:
+            for k, v in old.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
+        out = buf.getvalue()
+        for value in secrets.values():
+            if "SECRET" in value:
+                self.assertNotIn(value, out)
+        self.assertIn("ANTHROPIC_API_KEY", out)
+
+
 if __name__ == "__main__":
     unittest.main()

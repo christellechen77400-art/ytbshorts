@@ -10,6 +10,9 @@ Commandes :
   cycle     Un tour complet de boucle (à lancer par cron / n8n, ex. chaque jour à 9 h)
   simulate  Test de bout en bout en DRY_RUN : init → batch 1 → audit simulé → batch 2
   status    Résumé terminal + tableau de bord
+  doctor    Diagnostic : outils, clés, OAuth (jamais de valeur affichée) ; --online teste les clés
+  youtube-login  Autorise la chaîne YouTube (ouvre le navigateur une fois, crée secrets/token.json)
+  render    Rend la vidéo d'un seul post pour contrôle : render --post P001
 """
 from __future__ import annotations
 
@@ -23,6 +26,7 @@ from config import Settings, load_settings
 from pipeline import dashboard, generator, niche_analyzer, optimizer, video_provider, youtube_client
 from pipeline.budget import BudgetExceeded
 from pipeline.llm import LLMError
+from pipeline.media import MediaError
 from pipeline.state import load_posts, load_state, save_state, upsert_posts
 
 
@@ -121,6 +125,8 @@ def cmd_simulate(s: Settings, args) -> None:
         sys.exit("`simulate` exige DRY_RUN=true.")
     if args.reset:
         reset_runtime(s)
+    # La simulation ne consomme jamais de crédits médias, quelle que soit la configuration de .env.
+    s.video_provider, s.image_provider, s.tts_provider = "mock", "local", "none"
     print("################ SIMULATION DRY_RUN DE BOUT EN BOUT ################")
     cmd_init(s, args)
     cmd_generate(s); cmd_produce(s); cmd_publish(s)                 # Batch 1 : posts 1-8
@@ -135,6 +141,32 @@ def cmd_simulate(s: Settings, args) -> None:
     print(f"\nTableau de bord : {out['html']}\nJournal : {s.evolution_log}")
 
 
+def cmd_doctor(s: Settings, args) -> None:
+    import check_setup
+    sys.exit(check_setup.run(online=args.online))
+
+
+def cmd_youtube_login(s: Settings, _args=None) -> None:
+    yt, _ = youtube_client.YouTubeClient(s)._services()
+    items = yt.channels().list(part="snippet", mine=True).execute().get("items", [])
+    print(f"Autorisation OK — chaîne : « {items[0]['snippet']['title']} »" if items
+          else "Autorisation OK, mais aucune chaîne YouTube sur ce compte Google.")
+
+
+def cmd_render(s: Settings, args) -> None:
+    """Rend un seul post avec la configuration courante (images, voix) : contrôle qualité à faible coût."""
+    state = load_state(s)
+    posts = {p["id_post"]: p for p in load_posts(s)}
+    post_id = args.post or next(iter(posts), None)
+    if post_id not in posts:
+        sys.exit(f"Post introuvable : {post_id}. Lancez d'abord `generate`.")
+    if s.video_provider == "mock":
+        s.video_provider = "ffmpeg"
+    result = video_provider.get_provider(s).produce(posts[post_id], state)
+    print(f"[render] {post_id} → {result.get('video_path')} ({result['duree_s']:.1f} s, {result['nb_plans']} plans, "
+          f"voix : {result.get('voix', '—')}, images : {result.get('images', '—')})")
+
+
 def cmd_status(s: Settings, _args=None) -> None:
     state = load_state(s)
     dashboard.print_summary(s, state)
@@ -143,22 +175,28 @@ def cmd_status(s: Settings, _args=None) -> None:
 
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["init", "generate", "produce", "publish", "audit", "cycle", "simulate", "status"])
+    ap.add_argument("command", choices=["init", "generate", "produce", "publish", "audit", "cycle", "simulate",
+                                        "status", "doctor", "youtube-login", "render"])
     ap.add_argument("--niche", help="Forcer une niche (id du catalogue data/niches.json)")
     ap.add_argument("--refine", action="store_true", help="Faire affiner les sous-formats par Claude (init)")
     ap.add_argument("--reset", action="store_true", help="init / simulate : repartir d'un état vierge")
+    ap.add_argument("--online", action="store_true", help="doctor : tester chaque clé par un appel gratuit")
+    ap.add_argument("--post", help="render : identifiant du post (ex. P001)")
     args = ap.parse_args(argv)
 
     s = load_settings()
     os.chdir(s.root)
     handlers = {"init": cmd_init, "generate": cmd_generate, "produce": cmd_produce, "publish": cmd_publish,
-                "audit": cmd_audit, "cycle": cmd_cycle, "simulate": cmd_simulate, "status": cmd_status}
+                "audit": cmd_audit, "cycle": cmd_cycle, "simulate": cmd_simulate, "status": cmd_status,
+                "doctor": cmd_doctor, "youtube-login": cmd_youtube_login, "render": cmd_render}
     try:
         handlers[args.command](s, args)
     except BudgetExceeded as exc:
         sys.exit(f"[garde-fou] {exc}")
     except LLMError as exc:
         sys.exit(f"[llm] {exc}")
+    except MediaError as exc:
+        sys.exit(f"[média] {exc}")
 
 
 if __name__ == "__main__":
