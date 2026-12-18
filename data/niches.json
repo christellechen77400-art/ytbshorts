@@ -1,0 +1,186 @@
+{
+  "_meta": {
+    "description": "Catalogue de niches YouTube Shorts (marché francophone). Valeurs = estimations heuristiques de départ, notées /10 (sauf RPM en EUR pour 1000 vues Shorts). À affiner avec les vraies données après les premiers audits.",
+    "mise_a_jour": "2026-12-18",
+    "criteres": {
+      "rpm_shorts_eur": "Revenu YPP estimé pour 1000 vues Shorts (part créateur).",
+      "affiliation": "Potentiel d'affiliation / produits numériques (10 = commissions récurrentes élevées).",
+      "facilite_ia": "Facilité de production 100 % IA sans visage ni tournage.",
+      "saturation": "Concurrence (10 = très saturé). Pénalise le score.",
+      "risque_demonetisation": "Risque de démonétisation / contenu réutilisé / sujets sensibles. Pénalise le score.",
+      "tendance": "Dynamique de recherche et d'intérêt sur 12 mois."
+    }
+  },
+  "niches": [
+    {
+      "id": "ia_outils",
+      "nom": "IA & outils de productivité",
+      "rpm_shorts_eur": 0.14, "affiliation": 9, "facilite_ia": 9, "saturation": 6, "risque_demonetisation": 2, "tendance": 9,
+      "audience": "Actifs 22-45 ans, freelances, étudiants qui veulent gagner du temps",
+      "sous_formats": {
+        "A": {"nom": "L'outil IA caché", "description": "1 outil IA peu connu + ce qu'il remplace + démo en 3 étapes", "angle_hook": "Ce site gratuit remplace un logiciel à 50 €/mois", "hook_ecran": "Ce site remplace 50 €/mois"},
+        "B": {"nom": "Avant / Après prompt", "description": "Un mauvais prompt vs un prompt expert, résultat comparé à l'écran", "angle_hook": "Tu utilises ChatGPT mal. Regarde la différence.", "hook_ecran": "Tu utilises ChatGPT mal"},
+        "C": {"nom": "Top 3 express", "description": "3 outils IA pour un métier précis, 10 secondes chacun", "angle_hook": "3 IA que tous les freelances devraient connaître", "hook_ecran": "3 IA pour freelances"}
+      },
+      "monetisation": {
+        "affiliation": ["Programmes SaaS IA (commissions récurrentes 20-40 %)", "Outils no-code / automatisation", "Hébergeurs et outils créateurs"],
+        "produit_numerique": "Pack de 100 prompts métiers (PDF/Notion) à 9-19 €",
+        "cta_regle": "CTA en commentaire épinglé : mot-clé à commenter + lien unique de la chaîne (page liens) ; jamais de lien affilié brut dans la vidéo.",
+        "conformite": "Mention 'lien affilié' dans la description et le commentaire épinglé."
+      }
+    },
+    {
+      "id": "finance_perso",
+      "nom": "Finance perso & astuces argent",
+      "rpm_shorts_eur": 0.22, "affiliation": 9, "facilite_ia": 7, "saturation": 8, "risque_demonetisation": 5, "tendance": 7,
+      "audience": "25-45 ans qui veulent épargner, investir, réduire leurs dépenses",
+      "sous_formats": {
+        "A": {"nom": "L'erreur qui coûte cher", "description": "Une erreur financière courante chiffrée", "angle_hook": "Cette erreur te coûte 1 200 € par an"},
+        "B": {"nom": "Calcul choc", "description": "Calcul d'intérêts composés visuel", "angle_hook": "50 € par mois pendant 20 ans, ça donne ça"},
+        "C": {"nom": "Astuce banque", "description": "Une astuce concrète de banque/assurance", "angle_hook": "Ta banque ne te dira jamais ça"}
+      },
+      "monetisation": {
+        "affiliation": ["Banques en ligne (primes de parrainage)", "Courtiers / applis d'épargne"],
+        "produit_numerique": "Tableur budget à 7 €",
+        "cta_regle": "CTA commentaire épinglé ; avertissement 'ceci n'est pas un conseil financier'.",
+        "conformite": "Réglementation AMF sur la promotion financière : prudence forte."
+      }
+    },
+    {
+      "id": "side_hustle",
+      "nom": "Business en ligne & revenus complémentaires",
+      "rpm_shorts_eur": 0.18, "affiliation": 8, "facilite_ia": 8, "saturation": 8, "risque_demonetisation": 5, "tendance": 7,
+      "audience": "18-40 ans en recherche de revenus complémentaires",
+      "sous_formats": {
+        "A": {"nom": "Idée de business IA", "description": "Une idée concrète avec coût et prix", "angle_hook": "Ce business se lance avec 0 €"},
+        "B": {"nom": "Étude de cas", "description": "Décomposition d'un petit business réel", "angle_hook": "Comment il vend des PDF à 9 €"},
+        "C": {"nom": "Mythe vs réalité", "description": "Démystifier une promesse 'argent facile'", "angle_hook": "Le dropshipping en 2026, la vérité"}
+      },
+      "monetisation": {
+        "affiliation": ["Plateformes de vente de produits numériques", "Outils e-commerce"],
+        "produit_numerique": "Guide de lancement à 19 €",
+        "cta_regle": "CTA commentaire épinglé, ton honnête (pas de promesse de gains).",
+        "conformite": "Éviter toute promesse de revenus (risque de suppression)."
+      }
+    },
+    {
+      "id": "tech_gadgets",
+      "nom": "Tech & gadgets malins",
+      "rpm_shorts_eur": 0.12, "affiliation": 8, "facilite_ia": 6, "saturation": 7, "risque_demonetisation": 3, "tendance": 6,
+      "audience": "Grand public curieux de tech",
+      "sous_formats": {
+        "A": {"nom": "Gadget à moins de 30 €", "description": "Un gadget utile et son usage", "angle_hook": "Le gadget à 19 € que j'utilise tous les jours"},
+        "B": {"nom": "Réglage caché smartphone", "description": "Un réglage iPhone/Android méconnu", "angle_hook": "Désactive ça sur ton téléphone maintenant"},
+        "C": {"nom": "Comparatif éclair", "description": "Deux produits face à face", "angle_hook": "À 30 € ou à 300 €, la différence ?"}
+      },
+      "monetisation": {
+        "affiliation": ["Programme Partenaires Amazon", "Boutiques tech"],
+        "produit_numerique": "Aucun naturel",
+        "cta_regle": "CTA commentaire épinglé vers la page liens.",
+        "conformite": "Visuels produits : éviter le contenu réutilisé."
+      }
+    },
+    {
+      "id": "psycho_faits",
+      "nom": "Faits de psychologie",
+      "rpm_shorts_eur": 0.08, "affiliation": 4, "facilite_ia": 9, "saturation": 9, "risque_demonetisation": 4, "tendance": 6,
+      "audience": "15-35 ans, très large",
+      "sous_formats": {
+        "A": {"nom": "Biais cognitif", "description": "Un biais expliqué avec un exemple", "angle_hook": "Ton cerveau te ment, voici comment"},
+        "B": {"nom": "Test express", "description": "Mini-test interactif", "angle_hook": "Regarde cette image 3 secondes"},
+        "C": {"nom": "Astuce sociale", "description": "Technique de communication", "angle_hook": "Dis ça et les gens t'écoutent"}
+      },
+      "monetisation": {
+        "affiliation": ["Livres / applis bien-être"],
+        "produit_numerique": "E-book à 7 €",
+        "cta_regle": "CTA commentaire épinglé.",
+        "conformite": "Risque 'contenu répétitif' élevé si trop générique."
+      }
+    },
+    {
+      "id": "histoire_mysteres",
+      "nom": "Histoire & mystères",
+      "rpm_shorts_eur": 0.07, "affiliation": 3, "facilite_ia": 8, "saturation": 7, "risque_demonetisation": 3, "tendance": 6,
+      "audience": "Large, 18-55 ans",
+      "sous_formats": {
+        "A": {"nom": "Le fait incroyable", "description": "Un fait historique méconnu", "angle_hook": "Cet homme a survécu à 2 bombes atomiques"},
+        "B": {"nom": "Mystère non résolu", "description": "Une énigme en 40 secondes", "angle_hook": "Personne n'a jamais expliqué ce signal"},
+        "C": {"nom": "Et si…", "description": "Uchronie courte", "angle_hook": "Et si Napoléon avait gagné à Waterloo ?"}
+      },
+      "monetisation": {
+        "affiliation": ["Livres audio"],
+        "produit_numerique": "Aucun naturel",
+        "cta_regle": "CTA commentaire épinglé.",
+        "conformite": "Vérification des faits indispensable."
+      }
+    },
+    {
+      "id": "cuisine_rapide",
+      "nom": "Cuisine rapide & batch cooking",
+      "rpm_shorts_eur": 0.09, "affiliation": 6, "facilite_ia": 4, "saturation": 8, "risque_demonetisation": 2, "tendance": 6,
+      "audience": "Actifs pressés, familles",
+      "sous_formats": {
+        "A": {"nom": "Recette 5 ingrédients", "description": "Recette express", "angle_hook": "5 ingrédients, 10 minutes"},
+        "B": {"nom": "Batch cooking", "description": "Préparer 5 repas en 1 h", "angle_hook": "Tes repas de la semaine en 1 heure"},
+        "C": {"nom": "Astuce de chef", "description": "Une technique", "angle_hook": "Arrête de couper l'oignon comme ça"}
+      },
+      "monetisation": {
+        "affiliation": ["Ustensiles (Amazon)"],
+        "produit_numerique": "Planning repas à 5 €",
+        "cta_regle": "CTA commentaire épinglé.",
+        "conformite": "Visuels IA de nourriture souvent peu crédibles."
+      }
+    },
+    {
+      "id": "crypto",
+      "nom": "Crypto & trading",
+      "rpm_shorts_eur": 0.20, "affiliation": 9, "facilite_ia": 7, "saturation": 9, "risque_demonetisation": 8, "tendance": 5,
+      "audience": "18-35 ans, majoritairement masculin",
+      "sous_formats": {
+        "A": {"nom": "Actu crypto", "description": "Une actu expliquée", "angle_hook": "Ce qui vient d'arriver au Bitcoin"},
+        "B": {"nom": "Pédagogie", "description": "Un concept expliqué", "angle_hook": "La blockchain en 30 secondes"},
+        "C": {"nom": "Arnaque à éviter", "description": "Décryptage d'une arnaque", "angle_hook": "Cette arnaque crypto vise les débutants"}
+      },
+      "monetisation": {
+        "affiliation": ["Plateformes d'échange"],
+        "produit_numerique": "Aucun recommandé",
+        "cta_regle": "CTA prudents uniquement.",
+        "conformite": "Risque réglementaire et de démonétisation élevé."
+      }
+    },
+    {
+      "id": "sante_micro",
+      "nom": "Santé & fitness micro-conseils",
+      "rpm_shorts_eur": 0.12, "affiliation": 7, "facilite_ia": 6, "saturation": 8, "risque_demonetisation": 6, "tendance": 6,
+      "audience": "25-50 ans",
+      "sous_formats": {
+        "A": {"nom": "Exercice 30 s", "description": "Un exercice à faire chez soi", "angle_hook": "Fais ça 30 secondes par jour"},
+        "B": {"nom": "Mythe nutrition", "description": "Un mythe démonté", "angle_hook": "Non, manger le soir ne fait pas grossir"},
+        "C": {"nom": "Routine", "description": "Routine matinale", "angle_hook": "La routine qui change tout"}
+      },
+      "monetisation": {
+        "affiliation": ["Compléments, applis sport"],
+        "produit_numerique": "Programme PDF à 15 €",
+        "cta_regle": "CTA commentaire épinglé.",
+        "conformite": "Règles YouTube sur la désinformation médicale : risque élevé."
+      }
+    },
+    {
+      "id": "motivation",
+      "nom": "Motivation & citations",
+      "rpm_shorts_eur": 0.04, "affiliation": 3, "facilite_ia": 10, "saturation": 10, "risque_demonetisation": 7, "tendance": 4,
+      "audience": "Très large",
+      "sous_formats": {
+        "A": {"nom": "Citation", "description": "Citation + mise en contexte", "angle_hook": "Cette phrase a changé ma vie"},
+        "B": {"nom": "Discipline", "description": "Discours court", "angle_hook": "Personne ne viendra te sauver"},
+        "C": {"nom": "Histoire inspirante", "description": "Un parcours", "angle_hook": "Refusé 1 009 fois, puis…"}
+      },
+      "monetisation": {
+        "affiliation": ["Livres"],
+        "produit_numerique": "Aucun",
+        "cta_regle": "CTA commentaire épinglé.",
+        "conformite": "Risque 'contenu réutilisé / répétitif' maximal pour le YPP."
+      }
+    }
+  ]
+}

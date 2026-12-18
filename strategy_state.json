@@ -1,0 +1,256 @@
+{
+  "version": 6,
+  "created_at": "2026-12-18T11:20:35+00:00",
+  "niche": {
+    "id": "ia_outils",
+    "nom": "IA & outils de productivité",
+    "audience": "Actifs 22-45 ans, freelances, étudiants qui veulent gagner du temps",
+    "score": 72.5
+  },
+  "top3": [
+    {
+      "id": "ia_outils",
+      "nom": "IA & outils de productivité",
+      "score": 72.5,
+      "detail": {
+        "rpm_shorts_eur": 14.0,
+        "affiliation": 22.5,
+        "facilite_ia": 13.5,
+        "saturation": 6.0,
+        "risque_demonetisation": 12.0,
+        "tendance": 4.5
+      }
+    },
+    {
+      "id": "finance_perso",
+      "nom": "Finance perso & astuces argent",
+      "score": 69.0,
+      "detail": {
+        "rpm_shorts_eur": 22.0,
+        "affiliation": 22.5,
+        "facilite_ia": 10.5,
+        "saturation": 3.0,
+        "risque_demonetisation": 7.5,
+        "tendance": 3.5
+      }
+    },
+    {
+      "id": "side_hustle",
+      "nom": "Business en ligne & revenus complémentaires",
+      "score": 64.0,
+      "detail": {
+        "rpm_shorts_eur": 18.0,
+        "affiliation": 20.0,
+        "facilite_ia": 12.0,
+        "saturation": 3.0,
+        "risque_demonetisation": 7.5,
+        "tendance": 3.5
+      }
+    }
+  ],
+  "langue": "fr",
+  "monetisation": {
+    "affiliation": [
+      "Programmes SaaS IA (commissions récurrentes 20-40 %)",
+      "Outils no-code / automatisation",
+      "Hébergeurs et outils créateurs"
+    ],
+    "produit_numerique": "Pack de 100 prompts métiers (PDF/Notion) à 9-19 €",
+    "cta_regle": "CTA en commentaire épinglé : mot-clé à commenter + lien unique de la chaîne (page liens) ; jamais de lien affilié brut dans la vidéo.",
+    "conformite": "Mention 'lien affilié' dans la description et le commentaire épinglé."
+  },
+  "sous_formats": {
+    "A": {
+      "nom": "L'outil IA caché",
+      "description": "1 outil IA peu connu + ce qu'il remplace + démo en 3 étapes",
+      "angle_hook": "Ce site gratuit remplace un logiciel à 50 €/mois",
+      "hook_ecran": "Ce site remplace 50 €/mois",
+      "statut": "actif",
+      "origine": "initial",
+      "cree_le": "2026-12-18T11:20:35+00:00",
+      "dernier_score": 66.1
+    },
+    "B": {
+      "nom": "Avant / Après prompt",
+      "description": "Un mauvais prompt vs un prompt expert, résultat comparé à l'écran",
+      "angle_hook": "Tu utilises ChatGPT mal. Regarde la différence.",
+      "hook_ecran": "Tu utilises ChatGPT mal",
+      "statut": "en_reserve",
+      "origine": "initial",
+      "cree_le": "2026-12-18T11:20:35+00:00",
+      "dernier_score": 61.5
+    },
+    "C": {
+      "nom": "Top 3 express",
+      "description": "3 outils IA pour un métier précis, 10 secondes chacun",
+      "angle_hook": "3 IA que tous les freelances devraient connaître",
+      "hook_ecran": "3 IA pour freelances",
+      "statut": "elimine",
+      "origine": "initial",
+      "cree_le": "2026-12-18T11:20:35+00:00",
+      "dernier_score": 47.7,
+      "elimine_le": "2026-12-18T11:20:35+00:00",
+      "raison": "score 47.7 (audit 1)"
+    },
+    "D": {
+      "nom": "L'outil IA caché — version démo directe",
+      "description": "Même structure que « L'outil IA caché » mais on montre le résultat dès 0 s puis on remonte le fil.",
+      "angle_hook": "Résultat en 10 secondes, regarde",
+      "statut": "actif",
+      "origine": "audit_1_variante_de_A",
+      "cree_le": "2026-12-18T11:20:35+00:00"
+    }
+  },
+  "allocation_batch_suivant": {
+    "A": 6,
+    "D": 2
+  },
+  "regles": {
+    "hook": [
+      "Texte à l'écran lisible en moins de 2 secondes (6 mots max).",
+      "Première phrase = promesse ou tension, jamais d'introduction (« Salut », « Aujourd'hui »…).",
+      "Mouvement ou changement visuel dès la 1re seconde."
+    ],
+    "montage": [
+      "Sous-titres dynamiques, 2 à 4 mots par ligne, mot-clé surligné.",
+      "Boucle : la dernière phrase relance la première pour favoriser le re-visionnage.",
+      "Un nouveau plan toutes les 2.5 secondes maximum."
+    ],
+    "redaction": [
+      "Voix off de 90 à 115 mots (32-42 s).",
+      "Un seul message par vidéo, un exemple concret chiffré.",
+      "Phrases de 8 mots maximum."
+    ],
+    "secondes_par_plan": 2.5,
+    "mots_par_phrase_max": 8
+  },
+  "seuils": {
+    "regarde_vs_swipe_min": 65.0,
+    "retention_min": 70.0
+  },
+  "objectifs_ypp": {
+    "abonnes": 1000,
+    "vues_shorts_90j": 10000000,
+    "note": "Palier intermédiaire (fan funding) : 500 abonnés + 3 M vues Shorts/90 j."
+  },
+  "batch_courant": 2,
+  "posts_publies": 16,
+  "dernier_audit_post": 8,
+  "audits": [
+    {
+      "audit": 1,
+      "date": "2026-12-18T11:20:35+00:00",
+      "posts": [
+        "P001",
+        "P002",
+        "P003",
+        "P004",
+        "P005",
+        "P006",
+        "P007",
+        "P008"
+      ],
+      "global": {
+        "vues": 2889.1,
+        "taux_regarde_vs_swipe": 67.3,
+        "duree_moyenne_vue_s": 27.7,
+        "pct_retention": 67.6,
+        "abonnes_gagnes": 11.1,
+        "partages": 15.6,
+        "commentaires": 6.9,
+        "vues_total": 23113,
+        "score": 59.8,
+        "nb_posts": 8
+      },
+      "par_format": {
+        "A": {
+          "vues": 4254,
+          "taux_regarde_vs_swipe": 72.7,
+          "duree_moyenne_vue_s": 29.5,
+          "pct_retention": 72.7,
+          "abonnes_gagnes": 17.7,
+          "partages": 24.7,
+          "commentaires": 12,
+          "vues_total": 12762,
+          "score": 66.1,
+          "nb_posts": 3
+        },
+        "B": {
+          "vues": 3075.7,
+          "taux_regarde_vs_swipe": 68.7,
+          "duree_moyenne_vue_s": 27.4,
+          "pct_retention": 66.9,
+          "abonnes_gagnes": 11.3,
+          "partages": 16,
+          "commentaires": 5.3,
+          "vues_total": 9227,
+          "score": 61.5,
+          "nb_posts": 3
+        },
+        "C": {
+          "vues": 562,
+          "taux_regarde_vs_swipe": 57.0,
+          "duree_moyenne_vue_s": 25.4,
+          "pct_retention": 61.0,
+          "abonnes_gagnes": 1,
+          "partages": 1.5,
+          "commentaires": 1.5,
+          "vues_total": 1124,
+          "score": 47.7,
+          "nb_posts": 2
+        }
+      },
+      "gagnant": "A",
+      "elimine": "C",
+      "nouvelle_variante": "D",
+      "hooks_reecrits": false,
+      "rythme_accelere": true,
+      "synthese": "Le sous-format A domine (score 66.1). Le sous-format C est éliminé. Variante de test dérivée du gagnant ajoutée.",
+      "source_redaction": "locale",
+      "raisons": [
+        "% regardé vs swipé moyen = 67.3 % ≥ 65.0 % → hooks conservés.",
+        "% rétention moyen = 67.6 % < 70.0 % → phrases raccourcies et 1 plan toutes les 2,5 s.",
+        "Sous-format C « Top 3 express » ÉLIMINÉ : score le plus faible (47.7/100 contre 66.1 pour A).",
+        "Gagnant : A « L'outil IA caché » (score 66.1/100, 4254 vues moyennes).",
+        "Allocation du batch suivant : A = 6 posts (70 %), nouvelle variante D « L'outil IA caché — version démo directe » = 2 posts (30 %)."
+      ]
+    }
+  ],
+  "updated_at": "2026-12-18T11:20:35+00:00",
+  "version_history": [
+    {
+      "version": 1,
+      "date": "2026-12-18T11:20:35+00:00",
+      "raison": "Initialisation : niche « IA & outils de productivité » sélectionnée"
+    },
+    {
+      "version": 2,
+      "date": "2026-12-18T11:20:35+00:00",
+      "raison": "Batch 1 généré (8 posts, source simulation_locale)"
+    },
+    {
+      "version": 3,
+      "date": "2026-12-18T11:20:35+00:00",
+      "raison": "8 post(s) programmé(s) (simulation)"
+    },
+    {
+      "version": 4,
+      "date": "2026-12-18T11:20:35+00:00",
+      "raison": "Audit 1 : gagnant A, éliminé C, variante D"
+    },
+    {
+      "version": 5,
+      "date": "2026-12-18T11:20:35+00:00",
+      "raison": "Batch 2 généré (8 posts, source simulation_locale)"
+    },
+    {
+      "version": 6,
+      "date": "2026-12-18T11:20:35+00:00",
+      "raison": "8 post(s) programmé(s) (simulation)"
+    }
+  ],
+  "ajustements": {
+    "hooks_reecrits": 0,
+    "rythme_accelere": 1
+  }
+}

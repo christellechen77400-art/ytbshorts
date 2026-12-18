@@ -1,0 +1,59 @@
+{
+  "name": "YouTube Shorts — boucle fermée",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": { "interval": [ { "field": "cronExpression", "expression": "17 9 * * *" } ] }
+      },
+      "id": "a1f0c7d2-0001-4c1e-9a10-000000000001",
+      "name": "Chaque jour 9h17",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "command": "cd /CHEMIN/VERS/ytbshorts && python3 main.py cycle"
+      },
+      "id": "a1f0c7d2-0002-4c1e-9a10-000000000002",
+      "name": "Cycle pipeline",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [260, 0],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [ { "value1": "={{ $json.exitCode }}", "operation": "notEqual", "value2": 0 } ]
+        }
+      },
+      "id": "a1f0c7d2-0003-4c1e-9a10-000000000003",
+      "name": "Échec ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [520, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://ntfy.sh/VOTRE-SUJET-PRIVE",
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "text/plain",
+        "body": "=Pipeline Shorts : échec du cycle (code {{ $json.exitCode }}). {{ $json.stderr }}"
+      },
+      "id": "a1f0c7d2-0004-4c1e-9a10-000000000004",
+      "name": "Alerte iPhone (ntfy)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [780, -80]
+    }
+  ],
+  "connections": {
+    "Chaque jour 9h17": { "main": [ [ { "node": "Cycle pipeline", "type": "main", "index": 0 } ] ] },
+    "Cycle pipeline": { "main": [ [ { "node": "Échec ?", "type": "main", "index": 0 } ] ] },
+    "Échec ?": { "main": [ [ { "node": "Alerte iPhone (ntfy)", "type": "main", "index": 0 } ], [] ] }
+  },
+  "settings": { "executionOrder": "v1", "timezone": "Europe/Paris" }
+}

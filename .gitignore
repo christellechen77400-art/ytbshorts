@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+secrets/
+__pycache__/
+*.pyc
+.venv/
+venv/
+# Données d'exécution (régénérées à chaque cycle)
+output/
+reports/
+state/
+*.tmp

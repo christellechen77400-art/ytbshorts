@@ -1,0 +1,55 @@
+################ SIMULATION DRY_RUN DE BOUT EN BOUT ################
+
+=== Module 1 — Radar de niches (score /100) ===
+ 1. IA & outils de productivité                    72.5  ← gagnant
+ 2. Finance perso & astuces argent                 69.0
+ 3. Business en ligne & revenus complémentaires    64.0
+ 4. Crypto & trading                               60.0
+ 5. Tech & gadgets malins                          59.0
+ 6. Santé & fitness micro-conseils                 50.5
+ 7. Cuisine rapide & batch cooking                 48.0
+ 8. Faits de psychologie                           45.0
+ 9. Histoire & mystères                            44.5
+10. Motivation & citations                         33.0
+
+=== Module 2 — Batch 1 : 8 scripts (simulation_locale) ===
+  P001 [A] 2026-12-21T12:30  110 mots  « Ce site remplace 50 €/mois »
+  P002 [B] 2026-12-22T18:30  111 mots  « Tu utilises ChatGPT mal »
+  P003 [C] 2026-12-23T12:30  114 mots  « 3 IA pour freelances »
+  P004 [A] 2026-12-24T18:30  110 mots  « Ce site remplace 50 €/mois »
+  P005 [B] 2026-12-25T12:30  111 mots  « Tu utilises ChatGPT mal »
+  P006 [C] 2026-12-28T18:30  111 mots  « 3 IA pour freelances »
+  P007 [A] 2026-12-29T12:30  109 mots  « Ce site remplace 50 €/mois »
+  P008 [B] 2026-12-30T18:30  110 mots  « Tu utilises ChatGPT mal »
+[produce] 8 vidéo(s) traitée(s) avec VIDEO_PROVIDER=mock.
+[publish] 8 post(s) programmés en simulation (DRY_RUN).
+
+=== Module 3 — Audit 1 → strategy_state v4 ===
+  • % regardé vs swipé moyen = 67.3 % ≥ 65.0 % → hooks conservés.
+  • % rétention moyen = 67.6 % < 70.0 % → phrases raccourcies et 1 plan toutes les 2,5 s.
+  • Sous-format C « Top 3 express » ÉLIMINÉ : score le plus faible (47.7/100 contre 66.1 pour A).
+  • Gagnant : A « L'outil IA caché » (score 66.1/100, 4254 vues moyennes).
+  • Allocation du batch suivant : A = 6 posts (70 %), nouvelle variante D « L'outil IA caché — version démo directe » = 2 posts (30 %).
+  Synthèse : Le sous-format A domine (score 66.1). Le sous-format C est éliminé. Variante de test dérivée du gagnant ajoutée.
+
+=== Module 2 — Batch 2 : 8 scripts (simulation_locale) ===
+  P009 [A] 2026-12-31T12:30  111 mots  « Ce site remplace 50 €/mois »
+  P010 [D] 2027-01-01T18:30  110 mots  « Résultat en 10 secondes, regarde »
+  P011 [A] 2027-01-04T12:30  111 mots  « Ce site remplace 50 €/mois »
+  P012 [D] 2027-01-05T18:30  110 mots  « Résultat en 10 secondes, regarde »
+  P013 [A] 2027-01-06T12:30  110 mots  « Ce site remplace 50 €/mois »
+  P014 [A] 2027-01-07T18:30  111 mots  « Ce site remplace 50 €/mois »
+  P015 [A] 2027-01-08T12:30  111 mots  « Ce site remplace 50 €/mois »
+  P016 [A] 2027-01-11T18:30  110 mots  « Ce site remplace 50 €/mois »
+[produce] 8 vidéo(s) traitée(s) avec VIDEO_PROVIDER=mock.
+[publish] 8 post(s) programmés en simulation (DRY_RUN).
+
+=== Pilotage Shorts — IA & outils de productivité — v6 — DRY_RUN (simulation, rien n'est publié) ===
+Budget : 0.00 € / 20.00 €
+  [A] L'outil IA caché                              actif       alloc=6  score=66.1
+  [B] Avant / Après prompt                          en réserve  alloc=0  score=61.5
+  [C] Top 3 express                                 éliminé     alloc=0  score=47.7
+  [D] L'outil IA caché — version démo directe       actif       alloc=2  score=—
+
+Tableau de bord : /home/user/ytbshorts/reports/dashboard_latest.html
+Journal : /home/user/ytbshorts/evolution_log.md

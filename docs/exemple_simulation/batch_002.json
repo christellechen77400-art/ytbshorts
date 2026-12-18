@@ -1,0 +1,212 @@
+{
+  "batch": 2,
+  "genere_le": "2026-12-18T11:20:35+00:00",
+  "source": "simulation_locale",
+  "strategy_version": 4,
+  "allocation": {
+    "A": 6,
+    "D": 2
+  },
+  "posts": [
+    {
+      "id_post": "P009",
+      "batch": 2,
+      "strategy_version": 4,
+      "sous_format": "A",
+      "sujet": "un site qui crée un logo",
+      "titre_seo": "Un générateur de logos : un site qui crée un logo (gratuit) #shorts",
+      "description_hashtags": "L'outil IA caché : un site qui crée un logo. Ma liste complète d'outils est dans le commentaire épinglé (certains liens sont affiliés). #ia #productivité #outilsia #astuce",
+      "texte_ecran_hook": "Ce site remplace 50 €/mois",
+      "voix_off": "Arrête de perdre des heures. Il existe un site qui crée un logo. Ça s'appelle un générateur de logos. Et c'est gratuit pour commencer. Étape une : tu ouvres le site. Étape deux : tu déposes ton fichier. Étape trois : tu cliques sur générer. Dix secondes plus tard, c'est fait. Avant, il me fallait une heure. Maintenant, deux minutes. J'ai testé dix outils similaires. Celui-là est le plus simple. Il marche sur téléphone. Il marche sur ordinateur. Pas besoin de compte payant. Pas besoin de savoir coder. Garde cette vidéo. Tu vas en avoir besoin. Ma liste complète est épinglée. Elle est gratuite. Je la mets à jour chaque semaine. Teste-le ce soir.",
+      "scenes_visuelles": [
+        "Gros plan dynamique sur un écran de smartphone affichant un site qui crée un logo, lumière néon, 9:16, style cinématique",
+        "Personne de dos devant un bureau encombré, horloge qui tourne en accéléré, 9:16",
+        "Interface épurée d'un outil web futuriste, curseur qui clique, particules lumineuses, 9:16",
+        "Barre de progression qui se remplit instantanément, effet de vitesse, 9:16",
+        "Comparaison écran divisé : pile de documents à gauche, résultat net à droite, 9:16",
+        "Main qui pose un téléphone sur une table, sourire satisfait hors champ, lumière chaude, 9:16"
+      ],
+      "cta_commentaire_epingle": "Commente « OUTILS » et je t'envoie ma liste des 30 meilleurs outils IA gratuits 👇 (lien affilié dans ma page liens)",
+      "nb_mots_voix_off": 111,
+      "controle_qualite": [
+        "OK"
+      ],
+      "statut": "script"
+    },
+    {
+      "id_post": "P010",
+      "batch": 2,
+      "strategy_version": 4,
+      "sous_format": "D",
+      "sujet": "un outil qui organise ta semaine",
+      "titre_seo": "Un agenda ia : un outil qui organise ta semaine (gratuit) #shorts",
+      "description_hashtags": "L'outil IA caché — version démo directe : un outil qui organise ta semaine. Ma liste complète d'outils est dans le commentaire épinglé (certains liens sont affiliés). #ia #productivité #outilsia #astuce",
+      "texte_ecran_hook": "Résultat en 10 secondes, regarde",
+      "voix_off": "Arrête de perdre des heures. Il existe un outil qui organise ta semaine. Ça s'appelle un agenda IA. Et c'est gratuit pour commencer. Étape une : tu ouvres le site. Étape deux : tu déposes ton fichier. Étape trois : tu cliques sur générer. Dix secondes plus tard, c'est fait. Avant, il me fallait une heure. Maintenant, deux minutes. J'ai testé dix outils similaires. Celui-là est le plus simple. Il marche sur téléphone. Il marche sur ordinateur. Pas besoin de compte payant. Pas besoin de savoir coder. Garde cette vidéo. Tu vas en avoir besoin. Ma liste complète est épinglée. Elle est gratuite. Je la mets à jour chaque semaine. Teste-le ce soir.",
+      "scenes_visuelles": [
+        "Gros plan dynamique sur un écran de smartphone affichant un outil qui organise ta semaine, lumière néon, 9:16, style cinématique",
+        "Personne de dos devant un bureau encombré, horloge qui tourne en accéléré, 9:16",
+        "Interface épurée d'un outil web futuriste, curseur qui clique, particules lumineuses, 9:16",
+        "Barre de progression qui se remplit instantanément, effet de vitesse, 9:16",
+        "Comparaison écran divisé : pile de documents à gauche, résultat net à droite, 9:16",
+        "Main qui pose un téléphone sur une table, sourire satisfait hors champ, lumière chaude, 9:16"
+      ],
+      "cta_commentaire_epingle": "Commente « OUTILS » et je t'envoie ma liste des 30 meilleurs outils IA gratuits 👇 (lien affilié dans ma page liens)",
+      "nb_mots_voix_off": 110,
+      "controle_qualite": [
+        "OK"
+      ],
+      "statut": "script"
+    },
+    {
+      "id_post": "P011",
+      "batch": 2,
+      "strategy_version": 4,
+      "sous_format": "A",
+      "sujet": "une IA qui corrige ton CV",
+      "titre_seo": "Un correcteur de cv : une IA qui corrige ton CV (gratuit) #shorts",
+      "description_hashtags": "L'outil IA caché : une IA qui corrige ton CV. Ma liste complète d'outils est dans le commentaire épinglé (certains liens sont affiliés). #ia #productivité #outilsia #astuce",
+      "texte_ecran_hook": "Ce site remplace 50 €/mois",
+      "voix_off": "Arrête de perdre des heures. Il existe une IA qui corrige ton CV. Ça s'appelle un correcteur de CV. Et c'est gratuit pour commencer. Étape une : tu ouvres le site. Étape deux : tu déposes ton fichier. Étape trois : tu cliques sur générer. Dix secondes plus tard, c'est fait. Avant, il me fallait une heure. Maintenant, deux minutes. J'ai testé dix outils similaires. Celui-là est le plus simple. Il marche sur téléphone. Il marche sur ordinateur. Pas besoin de compte payant. Pas besoin de savoir coder. Garde cette vidéo. Tu vas en avoir besoin. Ma liste complète est épinglée. Elle est gratuite. Je la mets à jour chaque semaine. Teste-le ce soir.",
+      "scenes_visuelles": [
+        "Gros plan dynamique sur un écran de smartphone affichant une IA qui corrige ton CV, lumière néon, 9:16, style cinématique",
+        "Personne de dos devant un bureau encombré, horloge qui tourne en accéléré, 9:16",
+        "Interface épurée d'un outil web futuriste, curseur qui clique, particules lumineuses, 9:16",
+        "Barre de progression qui se remplit instantanément, effet de vitesse, 9:16",
+        "Comparaison écran divisé : pile de documents à gauche, résultat net à droite, 9:16",
+        "Main qui pose un téléphone sur une table, sourire satisfait hors champ, lumière chaude, 9:16"
+      ],
+      "cta_commentaire_epingle": "Commente « OUTILS » et je t'envoie ma liste des 30 meilleurs outils IA gratuits 👇 (lien affilié dans ma page liens)",
+      "nb_mots_voix_off": 111,
+      "controle_qualite": [
+        "OK"
+      ],
+      "statut": "script"
+    },
+    {
+      "id_post": "P012",
+      "batch": 2,
+      "strategy_version": 4,
+      "sous_format": "D",
+      "sujet": "un outil qui transcrit l'audio",
+      "titre_seo": "Un outil de transcription : un outil qui transcrit l'audio (gratuit) #shorts",
+      "description_hashtags": "L'outil IA caché — version démo directe : un outil qui transcrit l'audio. Ma liste complète d'outils est dans le commentaire épinglé (certains liens sont affiliés). #ia #productivité #outilsia #astuce",
+      "texte_ecran_hook": "Résultat en 10 secondes, regarde",
+      "voix_off": "Arrête de perdre des heures. Il existe un outil qui transcrit l'audio. Ça s'appelle un outil de transcription. Et c'est gratuit pour commencer. Étape une : tu ouvres le site. Étape deux : tu déposes ton fichier. Étape trois : tu cliques sur générer. Dix secondes plus tard, c'est fait. Avant, il me fallait une heure. Maintenant, deux minutes. J'ai testé dix outils similaires. Celui-là est le plus simple. Il marche sur téléphone. Il marche sur ordinateur. Pas besoin de compte payant. Pas besoin de savoir coder. Garde cette vidéo. Tu vas en avoir besoin. Ma liste complète est épinglée. Elle est gratuite. Je la mets à jour chaque semaine. Teste-le ce soir.",
+      "scenes_visuelles": [
+        "Gros plan dynamique sur un écran de smartphone affichant un outil qui transcrit l'audio, lumière néon, 9:16, style cinématique",
+        "Personne de dos devant un bureau encombré, horloge qui tourne en accéléré, 9:16",
+        "Interface épurée d'un outil web futuriste, curseur qui clique, particules lumineuses, 9:16",
+        "Barre de progression qui se remplit instantanément, effet de vitesse, 9:16",
+        "Comparaison écran divisé : pile de documents à gauche, résultat net à droite, 9:16",
+        "Main qui pose un téléphone sur une table, sourire satisfait hors champ, lumière chaude, 9:16"
+      ],
+      "cta_commentaire_epingle": "Commente « OUTILS » et je t'envoie ma liste des 30 meilleurs outils IA gratuits 👇 (lien affilié dans ma page liens)",
+      "nb_mots_voix_off": 110,
+      "controle_qualite": [
+        "OK"
+      ],
+      "statut": "script"
+    },
+    {
+      "id_post": "P013",
+      "batch": 2,
+      "strategy_version": 4,
+      "sous_format": "A",
+      "sujet": "un site qui transforme un PDF en quiz",
+      "titre_seo": "Notebooklm : un site qui transforme un PDF en quiz (gratuit) #shorts",
+      "description_hashtags": "L'outil IA caché : un site qui transforme un PDF en quiz. Ma liste complète d'outils est dans le commentaire épinglé (certains liens sont affiliés). #ia #productivité #outilsia #astuce",
+      "texte_ecran_hook": "Ce site remplace 50 €/mois",
+      "voix_off": "Arrête de perdre des heures. Il existe un site qui transforme un PDF en quiz. Ça s'appelle NotebookLM. Et c'est gratuit pour commencer. Étape une : tu ouvres le site. Étape deux : tu déposes ton fichier. Étape trois : tu cliques sur générer. Dix secondes plus tard, c'est fait. Avant, il me fallait une heure. Maintenant, deux minutes. J'ai testé dix outils similaires. Celui-là est le plus simple. Il marche sur téléphone. Il marche sur ordinateur. Pas besoin de compte payant. Pas besoin de savoir coder. Garde cette vidéo. Tu vas en avoir besoin. Ma liste complète est épinglée. Elle est gratuite. Je la mets à jour chaque semaine. Teste-le ce soir.",
+      "scenes_visuelles": [
+        "Gros plan dynamique sur un écran de smartphone affichant un site qui transforme un PDF en quiz, lumière néon, 9:16, style cinématique",
+        "Personne de dos devant un bureau encombré, horloge qui tourne en accéléré, 9:16",
+        "Interface épurée d'un outil web futuriste, curseur qui clique, particules lumineuses, 9:16",
+        "Barre de progression qui se remplit instantanément, effet de vitesse, 9:16",
+        "Comparaison écran divisé : pile de documents à gauche, résultat net à droite, 9:16",
+        "Main qui pose un téléphone sur une table, sourire satisfait hors champ, lumière chaude, 9:16"
+      ],
+      "cta_commentaire_epingle": "Commente « OUTILS » et je t'envoie ma liste des 30 meilleurs outils IA gratuits 👇 (lien affilié dans ma page liens)",
+      "nb_mots_voix_off": 110,
+      "controle_qualite": [
+        "OK"
+      ],
+      "statut": "script"
+    },
+    {
+      "id_post": "P014",
+      "batch": 2,
+      "strategy_version": 4,
+      "sous_format": "A",
+      "sujet": "une IA qui résume une réunion",
+      "titre_seo": "Un assistant de notes : une IA qui résume une réunion (gratuit) #shorts",
+      "description_hashtags": "L'outil IA caché : une IA qui résume une réunion. Ma liste complète d'outils est dans le commentaire épinglé (certains liens sont affiliés). #ia #productivité #outilsia #astuce",
+      "texte_ecran_hook": "Ce site remplace 50 €/mois",
+      "voix_off": "Arrête de perdre des heures. Il existe une IA qui résume une réunion. Ça s'appelle un assistant de notes. Et c'est gratuit pour commencer. Étape une : tu ouvres le site. Étape deux : tu déposes ton fichier. Étape trois : tu cliques sur générer. Dix secondes plus tard, c'est fait. Avant, il me fallait une heure. Maintenant, deux minutes. J'ai testé dix outils similaires. Celui-là est le plus simple. Il marche sur téléphone. Il marche sur ordinateur. Pas besoin de compte payant. Pas besoin de savoir coder. Garde cette vidéo. Tu vas en avoir besoin. Ma liste complète est épinglée. Elle est gratuite. Je la mets à jour chaque semaine. Teste-le ce soir.",
+      "scenes_visuelles": [
+        "Gros plan dynamique sur un écran de smartphone affichant une IA qui résume une réunion, lumière néon, 9:16, style cinématique",
+        "Personne de dos devant un bureau encombré, horloge qui tourne en accéléré, 9:16",
+        "Interface épurée d'un outil web futuriste, curseur qui clique, particules lumineuses, 9:16",
+        "Barre de progression qui se remplit instantanément, effet de vitesse, 9:16",
+        "Comparaison écran divisé : pile de documents à gauche, résultat net à droite, 9:16",
+        "Main qui pose un téléphone sur une table, sourire satisfait hors champ, lumière chaude, 9:16"
+      ],
+      "cta_commentaire_epingle": "Commente « OUTILS » et je t'envoie ma liste des 30 meilleurs outils IA gratuits 👇 (lien affilié dans ma page liens)",
+      "nb_mots_voix_off": 111,
+      "controle_qualite": [
+        "OK"
+      ],
+      "statut": "script"
+    },
+    {
+      "id_post": "P015",
+      "batch": 2,
+      "strategy_version": 4,
+      "sous_format": "A",
+      "sujet": "un outil qui détoure une photo en 1 clic",
+      "titre_seo": "Un éditeur d'images ia : un outil qui détoure une photo en 1 clic (gratuit) #shorts",
+      "description_hashtags": "L'outil IA caché : un outil qui détoure une photo en 1 clic. Ma liste complète d'outils est dans le commentaire épinglé (certains liens sont affiliés). #ia #productivité #outilsia #astuce",
+      "texte_ecran_hook": "Ce site remplace 50 €/mois",
+      "voix_off": "Arrête de perdre des heures. Il existe un outil qui détoure une photo en 1 clic. Ça s'appelle un éditeur d'images IA. Et c'est gratuit pour commencer. Étape une : tu ouvres le site. Étape deux : tu déposes ton fichier. Étape trois : tu cliques sur générer. Dix secondes plus tard, c'est fait. Avant, il me fallait une heure. Maintenant, deux minutes. J'ai testé dix outils similaires. Celui-là est le plus simple. Il marche sur téléphone. Il marche sur ordinateur. Pas besoin de compte payant. Pas besoin de savoir coder. Garde cette vidéo. Tu vas en avoir besoin. Ma liste complète est épinglée. Elle est gratuite. Je la mets à jour chaque semaine.",
+      "scenes_visuelles": [
+        "Gros plan dynamique sur un écran de smartphone affichant un outil qui détoure une photo en 1 clic, lumière néon, 9:16, style cinématique",
+        "Personne de dos devant un bureau encombré, horloge qui tourne en accéléré, 9:16",
+        "Interface épurée d'un outil web futuriste, curseur qui clique, particules lumineuses, 9:16",
+        "Barre de progression qui se remplit instantanément, effet de vitesse, 9:16",
+        "Comparaison écran divisé : pile de documents à gauche, résultat net à droite, 9:16",
+        "Main qui pose un téléphone sur une table, sourire satisfait hors champ, lumière chaude, 9:16"
+      ],
+      "cta_commentaire_epingle": "Commente « OUTILS » et je t'envoie ma liste des 30 meilleurs outils IA gratuits 👇 (lien affilié dans ma page liens)",
+      "nb_mots_voix_off": 111,
+      "controle_qualite": [
+        "OK"
+      ],
+      "statut": "script"
+    },
+    {
+      "id_post": "P016",
+      "batch": 2,
+      "strategy_version": 4,
+      "sous_format": "A",
+      "sujet": "une IA qui écrit tes mails",
+      "titre_seo": "Un assistant d'écriture : une IA qui écrit tes mails (gratuit) #shorts",
+      "description_hashtags": "L'outil IA caché : une IA qui écrit tes mails. Ma liste complète d'outils est dans le commentaire épinglé (certains liens sont affiliés). #ia #productivité #outilsia #astuce",
+      "texte_ecran_hook": "Ce site remplace 50 €/mois",
+      "voix_off": "Arrête de perdre des heures. Il existe une IA qui écrit tes mails. Ça s'appelle un assistant d'écriture. Et c'est gratuit pour commencer. Étape une : tu ouvres le site. Étape deux : tu déposes ton fichier. Étape trois : tu cliques sur générer. Dix secondes plus tard, c'est fait. Avant, il me fallait une heure. Maintenant, deux minutes. J'ai testé dix outils similaires. Celui-là est le plus simple. Il marche sur téléphone. Il marche sur ordinateur. Pas besoin de compte payant. Pas besoin de savoir coder. Garde cette vidéo. Tu vas en avoir besoin. Ma liste complète est épinglée. Elle est gratuite. Je la mets à jour chaque semaine. Teste-le ce soir.",
+      "scenes_visuelles": [
+        "Gros plan dynamique sur un écran de smartphone affichant une IA qui écrit tes mails, lumière néon, 9:16, style cinématique",
+        "Personne de dos devant un bureau encombré, horloge qui tourne en accéléré, 9:16",
+        "Interface épurée d'un outil web futuriste, curseur qui clique, particules lumineuses, 9:16",
+        "Barre de progression qui se remplit instantanément, effet de vitesse, 9:16",
+        "Comparaison écran divisé : pile de documents à gauche, résultat net à droite, 9:16",
+        "Main qui pose un téléphone sur une table, sourire satisfait hors champ, lumière chaude, 9:16"
+      ],
+      "cta_commentaire_epingle": "Commente « OUTILS » et je t'envoie ma liste des 30 meilleurs outils IA gratuits 👇 (lien affilié dans ma page liens)",
+      "nb_mots_voix_off": 110,
+      "controle_qualite": [
+        "OK"
+      ],
+      "statut": "script"
+    }
+  ]
+}

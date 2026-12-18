@@ -1,0 +1,7 @@
+# Le DRY_RUN fonctionne avec la seule bibliothèque standard (Python 3.10+).
+# Ces paquets ne servent qu'en production :
+anthropic>=2.22              # API Claude (génération + rédaction des audits)
+google-api-python-client>=2.150
+google-auth-oauthlib>=1.2
+google-auth-httplib2>=0.2
+# FFmpeg (binaire système) est requis pour VIDEO_PROVIDER=ffmpeg / kling / everygen / skydive.
